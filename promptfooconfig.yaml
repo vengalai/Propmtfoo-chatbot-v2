@@ -1,0 +1,48 @@
+prompts:
+  - |
+      Actúa como un profesor de secundaria.
+
+      Explica el siguiente tema utilizando un lenguaje sencillo.
+
+      Máximo 80 palabras.
+
+      Tema:
+      {{tema}}
+
+  - |
+      Resume el siguiente tema en exactamente dos puntos.
+
+      Tema:
+      {{tema}}
+
+providers:
+  - google:gemini-2.5-flash
+
+tests:
+
+  # TEST 1: Ciencia
+  - vars:
+      tema: "Fotosíntesis"
+    assert:
+      - type: icontains
+        value: "luz"
+      - type: javascript
+        value: output.length < 600
+
+  # TEST 2: Historia
+  - vars:
+      tema: "Revolución Francesa"
+    assert:
+      - type: icontains
+        value: "Francia"
+      - type: javascript
+        value: output.length < 600
+
+  # TEST 3: Ciencia
+  - vars:
+      tema: "Gravedad"
+    assert:
+      - type: icontains
+        value: "fuerza"
+      - type: javascript
+        value: output.length < 600
